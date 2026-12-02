@@ -1,7 +1,7 @@
 import {useState} from 'react'
 import {Chatbot} from 'supersimpledev'
 
-export function ChatInput({ messages, setMessages }) {
+  function ChatInput({ messages, setMessages }) {
   const [inputText, setInputText] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -75,3 +75,5 @@ export function ChatInput({ messages, setMessages }) {
     </div>
   );
 }
+
+export default ChatInput;

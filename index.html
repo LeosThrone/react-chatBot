@@ -2,6 +2,78 @@
 <html>
   <head>
     <title>ChatBot</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+        }
+
+        .inputBox{
+            font-size: 15px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border-width: 1px;
+            margin-right: 10px;
+            flex-grow: 1;
+            
+        }
+
+        .sendBtn{
+            background-color: #198754;
+            border: none;
+            padding: 16px 20px;
+            font-size: 15px;
+            border-radius: 10px;
+            color: white;
+            
+            cursor: pointer;
+        }
+
+        .app{
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 100vh;
+
+        }
+
+        .inputCont{
+            display: flex;
+            margin-bottom: 60px;
+
+        }
+
+        .userMessage{
+            display: flex;
+            justify-content: end;
+            gap: 10px;
+        }
+        .robotMessage{
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            align-items: start;
+        }
+        .message{
+            display: flex;
+            padding: 12px 20px;
+            background-color: #EEEEEE;
+            align-items: center;
+            border-radius: 10px;
+            max-width: 300px;
+        }
+
+        .chatMessagesCont{
+            flex-grow: 1;
+            margin-top: 30px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+    </style>
   </head>
   <body>
     <div class="js-container"></div>
@@ -72,22 +144,28 @@
             }
 
             return (
-                <>
+                <div className="inputCont">
                     <input 
                         size="30"
                         placeholder="Send a message to Chatbot"
                         onChange={storgeInput}
                         value={inputText}
                         onKeyDown={keyDown}
+                        className="inputBox"
                     />
-                    <button onClick={sendMessage}>Send</button>
-                </>
+                    <button className="sendBtn" onClick={sendMessage}>Send</button>
+                </div>
             );
         }
 
         function ChatMessage({message,sender}){
             return(
-                <div>
+                <div className={
+                        sender === "user" 
+                        ? "userMessage"
+                        : "robotMessage"
+                    }>
+
                     {sender === "robot" &&
                         (
                             <img 
@@ -96,8 +174,9 @@
                             />
                         )
                     }
-
-                    {message}
+                    <div className="message">
+                        {message}
+                    </div>
 
                     {sender === "user" &&
                         (
@@ -112,16 +191,28 @@
         }
 
         function ChatMessages({ messages }){
+            const chatMessagesRef = React.useRef(null);
+
+            React.useEffect(()=>{
+                const containerElem = chatMessagesRef.current;
+                if(containerElem){
+                containerElem.scrollTop =  containerElem.scrollHeight;
+                }
+            }, [messages])
+
             return(
-                messages.map((message)=>{
-                    return(
-                        <ChatMessage 
-                            message={message.message}
-                            sender={message.sender}
-                            key={message.id}
-                        />
-                    );
-                })
+                <div className="chatMessagesCont" ref={chatMessagesRef}>
+                    {messages.map((message)=>
+                        {
+                        return(
+                            <ChatMessage 
+                                message={message.message}
+                                sender={message.sender}
+                                key={message.id}
+                            />
+                        );
+                    })}
+                </div>
 
             );
 
@@ -150,15 +241,15 @@
 
 
             return (
-                <>
-                  <ChatInput 
-                    messages={messsages}
-                    setMessages={setMessages}
-                  />
-                  <ChatMessages 
+                <div className="app">
+                    <ChatMessages 
                     messages= {messsages}
-                  />
-                </>
+                    />
+                    <ChatInput 
+                      messages={messsages}
+                      setMessages={setMessages}
+                    />
+                </div>
             );
         }
 

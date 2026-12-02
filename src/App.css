@@ -4,25 +4,6 @@ body {
   font-family: Arial;
 }
 
-.inputBox {
-  font-size: 15px;
-  padding: 12px 20px;
-  border-radius: 10px;
-  border-width: 1px;
-  margin-right: 10px;
-  flex-grow: 1;
-}
-
-.sendBtn {
-  background-color: #198754;
-  border: none;
-  padding: 16px 20px;
-  font-size: 15px;
-  border-radius: 10px;
-  color: white;
-  cursor: pointer;
-}
-
 .app {
   display: flex;
   flex-direction: column;
@@ -30,42 +11,4 @@ body {
   margin-left: auto;
   margin-right: auto;
   height: 100vh;
-}
-
-.inputCont {
-  display: flex;
-  margin-bottom: 60px;
-}
-
-.userMessage {
-  display: flex;
-  justify-content: end;
-  gap: 10px;
-}
-
-.robotMessage {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 30px;
-  align-items: start;
-}
-
-.message {
-  display: flex;
-  padding: 12px 20px;
-  background-color: #eeeeee;
-  align-items: center;
-  border-radius: 10px;
-  max-width: 300px;
-}
-
-.chatMessagesCont {
-  flex-grow: 1;
-  margin-top: 30px;
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.chatMessagesCont::-webkit-scrollbar {
-  display: none;
 }

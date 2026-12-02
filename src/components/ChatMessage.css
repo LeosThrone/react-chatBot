@@ -1,0 +1,21 @@
+.userMessage {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+}
+
+.robotMessage {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  align-items: start;
+}
+
+.message {
+  display: flex;
+  padding: 12px 20px;
+  background-color: #eeeeee;
+  align-items: center;
+  border-radius: 10px;
+  max-width: 300px;
+}

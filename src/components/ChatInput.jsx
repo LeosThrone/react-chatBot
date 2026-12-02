@@ -1,5 +1,6 @@
-import {useState} from 'react'
-import {Chatbot} from 'supersimpledev'
+import { useState } from "react";
+import { Chatbot } from "supersimpledev";
+import "./ChatInput.css";
 
   function ChatInput({ messages, setMessages }) {
   const [inputText, setInputText] = useState("");
